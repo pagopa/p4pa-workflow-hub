@@ -139,16 +139,10 @@ class SendTimelineRegistryEventMapperTest {
     Assertions.assertEquals(REQUESTOR_ID, registryEvent.getRequestorId());
     Assertions.assertEquals(workflowId, registryEvent.getGrantorId());
 
-    Assertions.assertEquals(ORGANIZATION_ID, registryEvent.getOrganizationId());
+    assertSendNotificationFields(registryEvent);
     Assertions.assertEquals(STREAM_ID, registryEvent.getStreamId());
-    Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
-    Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
-    Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
-    Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
-    Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
     Assertions.assertEquals(event.getEventId(), registryEvent.getEventId());
     Assertions.assertEquals(event.getElement().getCategory(), registryEvent.getEventType());
-    Assertions.assertEquals(SEND_NOTIFICATION_ID, registryEvent.getSendNotificationId());
     Assertions.assertEquals(event.getNotificationRequestId(), registryEvent.getNotificationRequestId());
     Assertions.assertEquals(event.getIun(), registryEvent.getIun());
     Assertions.assertNotNull(event.getNewStatus());
@@ -197,16 +191,10 @@ class SendTimelineRegistryEventMapperTest {
     Assertions.assertEquals(REQUESTOR_ID, registryEvent.getRequestorId());
     Assertions.assertEquals(workflowId, registryEvent.getGrantorId());
 
-    Assertions.assertEquals(ORGANIZATION_ID, registryEvent.getOrganizationId());
+    assertSendNotificationFields(registryEvent);
     Assertions.assertEquals(STREAM_ID, registryEvent.getStreamId());
-    Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
-    Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
-    Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
-    Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
-    Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
     Assertions.assertEquals(event.getEventId(), registryEvent.getEventId());
     Assertions.assertEquals(event.getElement().getCategory(), registryEvent.getEventType());
-    Assertions.assertEquals(SEND_NOTIFICATION_ID, registryEvent.getSendNotificationId());
     Assertions.assertEquals(event.getNotificationRequestId(), registryEvent.getNotificationRequestId());
     Assertions.assertEquals(event.getIun(), registryEvent.getIun());
     Assertions.assertNotNull(event.getNewStatus());
@@ -253,16 +241,10 @@ class SendTimelineRegistryEventMapperTest {
     Assertions.assertEquals(REQUESTOR_ID, registryEvent.getRequestorId());
     Assertions.assertEquals(workflowId, registryEvent.getGrantorId());
 
-    Assertions.assertEquals(ORGANIZATION_ID, registryEvent.getOrganizationId());
+    assertSendNotificationFields(registryEvent);
     Assertions.assertEquals(STREAM_ID, registryEvent.getStreamId());
-    Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
-    Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
-    Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
-    Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
-    Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
     Assertions.assertEquals(event.getEventId(), registryEvent.getEventId());
     Assertions.assertEquals(event.getElement().getCategory(), registryEvent.getEventType());
-    Assertions.assertEquals(SEND_NOTIFICATION_ID, registryEvent.getSendNotificationId());
     Assertions.assertEquals(event.getNotificationRequestId(), registryEvent.getNotificationRequestId());
     Assertions.assertEquals(event.getIun(), registryEvent.getIun());
     Assertions.assertNotNull(event.getNewStatus());
@@ -308,16 +290,10 @@ class SendTimelineRegistryEventMapperTest {
     Assertions.assertEquals(REQUESTOR_ID, registryEvent.getRequestorId());
     Assertions.assertEquals(workflowId, registryEvent.getGrantorId());
 
-    Assertions.assertEquals(ORGANIZATION_ID, registryEvent.getOrganizationId());
+    assertSendNotificationFields(registryEvent);
     Assertions.assertEquals(STREAM_ID, registryEvent.getStreamId());
-    Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
-    Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
-    Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
-    Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
-    Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
     Assertions.assertEquals(event.getEventId(), registryEvent.getEventId());
     Assertions.assertEquals(event.getElement().getCategory(), registryEvent.getEventType());
-    Assertions.assertEquals(SEND_NOTIFICATION_ID, registryEvent.getSendNotificationId());
     Assertions.assertEquals(event.getNotificationRequestId(), registryEvent.getNotificationRequestId());
     Assertions.assertEquals(event.getIun(), registryEvent.getIun());
     Assertions.assertNotNull(event.getNewStatus());
@@ -362,16 +338,10 @@ class SendTimelineRegistryEventMapperTest {
     Assertions.assertEquals(REQUESTOR_ID, registryEvent.getRequestorId());
     Assertions.assertEquals(workflowId, registryEvent.getGrantorId());
 
-    Assertions.assertEquals(ORGANIZATION_ID, registryEvent.getOrganizationId());
+    assertSendNotificationFields(registryEvent);
     Assertions.assertEquals(STREAM_ID, registryEvent.getStreamId());
-    Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
-    Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
-    Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
-    Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
-    Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
     Assertions.assertEquals(event.getEventId(), registryEvent.getEventId());
     Assertions.assertEquals(event.getElement().getCategory(), registryEvent.getEventType());
-    Assertions.assertEquals(SEND_NOTIFICATION_ID, registryEvent.getSendNotificationId());
     Assertions.assertEquals(event.getNotificationRequestId(), registryEvent.getNotificationRequestId());
     Assertions.assertEquals(event.getIun(), registryEvent.getIun());
     Assertions.assertNotNull(event.getNewStatus());
@@ -421,7 +391,7 @@ class SendTimelineRegistryEventMapperTest {
       Assertions.assertEquals(RegistryEventSubType.RESP, registryEvent.getEventSubType());
       Assertions.assertEquals(REQUESTOR_ID_PAYMENT, registryEvent.getRequestorId());
       Assertions.assertEquals(workflowId, registryEvent.getGrantorId());
-      Assertions.assertEquals(ORGANIZATION_ID, registryEvent.getOrganizationId());
+      assertSendNotificationFields(registryEvent);
       Assertions.assertEquals(String.valueOf(ORGANIZATION_ID), registryEvent.getStreamId());
       Assertions.assertEquals(SEND_NOTIFICATION_ID, registryEvent.getEventId());
       Assertions.assertEquals(TimelineElementCategoryV27DTO.PU_PAYMENT, registryEvent.getEventType());
@@ -433,14 +403,18 @@ class SendTimelineRegistryEventMapperTest {
       Assertions.assertNull(registryEvent.getLegalFactIds());
       Assertions.assertEquals(RegistryOutcome.OK, registryEvent.getOutcome());
       Assertions.assertEquals("INTERNAL_EVENT", registryEvent.getBody());
-      Assertions.assertEquals(sendNotification.getSendNotificationId(), registryEvent.getSendNotificationId());
-      Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
-      Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
-      Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
-      Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
-      Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
 
       verify(receiptServiceMock).getByReceiptId(receiptId);
     }
+  }
+
+  private void assertSendNotificationFields(RegistryEventSendTimelineDTO registryEvent) {
+    Assertions.assertEquals(ORGANIZATION_ID, registryEvent.getOrganizationId());
+    Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
+    Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
+    Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
+    Assertions.assertEquals(SEND_NOTIFICATION_ID, registryEvent.getSendNotificationId());
+    Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
+    Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
   }
 }
