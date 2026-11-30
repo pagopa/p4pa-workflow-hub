@@ -2,14 +2,14 @@ package it.gov.pagopa.pu.workflow.mapper;
 
 import it.gov.pagopa.payhub.activities.connector.debtposition.ReceiptService;
 import it.gov.pagopa.pu.debtpositions.dto.generated.ReceiptDTO;
-import it.gov.pagopa.pu.sendnotification.dto.generated.*;
-import it.gov.pagopa.pu.workflow.utilities.Utilities;
-import tools.jackson.databind.json.JsonMapper;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryEventSubType;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryOutcome;
+import it.gov.pagopa.pu.sendnotification.dto.generated.*;
 import it.gov.pagopa.pu.workflow.event.registries.dto.RegistryEventSendTimelineDTO;
+import it.gov.pagopa.pu.workflow.utilities.Utilities;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.time.OffsetDateTime;
 import java.util.Optional;
@@ -72,13 +72,17 @@ public class SendTimelineRegistryEventMapper {
       .requestorId(REQUESTOR_ID)
       .grantorId(workflowId)
       .organizationId(sendNotificationDTO.getOrganizationId())
+      .subUnitCode(sendNotificationDTO.getOrgSubUnitCode())
       .streamId(streamId)
       .campaignId(sendNotificationDTO.getCampaignId())
+      .externalCampaignId(sendNotificationDTO.getExternalCampaignId())
       .eventId(progressResponseElementV28DTO.getEventId())
       .eventType(progressResponseElementV28DTO.getElement().getCategory())
       .sendNotificationId(sendNotificationDTO.getSendNotificationId())
       .notificationRequestId(progressResponseElementV28DTO.getNotificationRequestId())
       .iun(progressResponseElementV28DTO.getIun())
+      .taxonomyCode(sendNotificationDTO.getTaxonomyCode())
+      .recipientsCount(sendNotificationDTO.getRecipientsCount())
       .recipientIndex(extractRecipientIndex(progressResponseElementV28DTO))
       .newStatus(Optional.ofNullable(progressResponseElementV28DTO.getNewStatus()).map(NotificationStatusV26DTO::name).orElse(null))
       .eventTimestamp(progressResponseElementV28DTO.getElement().getEventTimestamp())
@@ -127,12 +131,17 @@ public class SendTimelineRegistryEventMapper {
       .requestorId(REQUESTOR_ID_PAYMENT)
       .grantorId(workflowId)
       .organizationId(sendNotificationDTO.getOrganizationId())
+      .subUnitCode(sendNotificationDTO.getOrgSubUnitCode())
       .streamId(String.valueOf(sendNotificationDTO.getOrganizationId()))
+      .campaignId(sendNotificationDTO.getCampaignId())
+      .externalCampaignId(sendNotificationDTO.getExternalCampaignId())
       .eventId(sendNotificationDTO.getSendNotificationId())
       .eventType(TimelineElementCategoryV27DTO.PU_PAYMENT)
       .sendNotificationId(sendNotificationDTO.getSendNotificationId())
       .notificationRequestId(sendNotificationDTO.getNotificationRequestId())
       .iun(sendNotificationDTO.getIun())
+      .taxonomyCode(sendNotificationDTO.getTaxonomyCode())
+      .recipientsCount(sendNotificationDTO.getRecipientsCount())
       .recipientIndex(null)
       .newStatus(NotificationStatusV26DTO.PU_PAID.name())
       .eventTimestamp(receipt.getPaymentDateTime())
