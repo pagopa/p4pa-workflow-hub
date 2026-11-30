@@ -3,8 +3,6 @@ package it.gov.pagopa.pu.workflow.mapper;
 import it.gov.pagopa.payhub.activities.connector.debtposition.ReceiptService;
 import it.gov.pagopa.payhub.activities.util.Utilities;
 import it.gov.pagopa.pu.debtpositions.dto.generated.ReceiptDTO;
-import org.mockito.MockedStatic;
-import tools.jackson.databind.json.JsonMapper;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryEventSubType;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryOutcome;
 import it.gov.pagopa.pu.sendnotification.dto.generated.*;
@@ -17,8 +15,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -40,6 +40,10 @@ class SendTimelineRegistryEventMapperTest {
   private static final long ORGANIZATION_ID = 1L;
   private static final String CAMPAIGN_ID = "campaignId";
   private static final String SEND_NOTIFICATION_ID = "sendNotificationId";
+  private static final String SUB_UNIT_CODE = "subUnitCode";
+  private static final String EXTERNAL_CAMPAIGN_ID = "externalCampaignId";
+  private static final String TAXONOMY_CODE = "taxonomyCode";
+  private static final Integer RECIPIENTS_COUNT = 1;
 
   @Mock
   private JsonMapper jsonMapperMock;
@@ -85,7 +89,11 @@ class SendTimelineRegistryEventMapperTest {
   private SendNotificationDTO buildSendNotification() {
     SendNotificationDTO sendNotificationDTO = new SendNotificationDTO();
     sendNotificationDTO.setOrganizationId(ORGANIZATION_ID);
+    sendNotificationDTO.setOrgSubUnitCode(SUB_UNIT_CODE);
     sendNotificationDTO.setCampaignId(CAMPAIGN_ID);
+    sendNotificationDTO.setExternalCampaignId(EXTERNAL_CAMPAIGN_ID);
+    sendNotificationDTO.setTaxonomyCode(TAXONOMY_CODE);
+    sendNotificationDTO.setRecipientsCount(RECIPIENTS_COUNT);
     sendNotificationDTO.setSendNotificationId(SEND_NOTIFICATION_ID);
     return sendNotificationDTO;
   }
@@ -133,7 +141,11 @@ class SendTimelineRegistryEventMapperTest {
 
     Assertions.assertEquals(ORGANIZATION_ID, registryEvent.getOrganizationId());
     Assertions.assertEquals(STREAM_ID, registryEvent.getStreamId());
+    Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
     Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
+    Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
+    Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
+    Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
     Assertions.assertEquals(event.getEventId(), registryEvent.getEventId());
     Assertions.assertEquals(event.getElement().getCategory(), registryEvent.getEventType());
     Assertions.assertEquals(SEND_NOTIFICATION_ID, registryEvent.getSendNotificationId());
@@ -187,7 +199,11 @@ class SendTimelineRegistryEventMapperTest {
 
     Assertions.assertEquals(ORGANIZATION_ID, registryEvent.getOrganizationId());
     Assertions.assertEquals(STREAM_ID, registryEvent.getStreamId());
+    Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
     Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
+    Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
+    Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
+    Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
     Assertions.assertEquals(event.getEventId(), registryEvent.getEventId());
     Assertions.assertEquals(event.getElement().getCategory(), registryEvent.getEventType());
     Assertions.assertEquals(SEND_NOTIFICATION_ID, registryEvent.getSendNotificationId());
@@ -239,7 +255,11 @@ class SendTimelineRegistryEventMapperTest {
 
     Assertions.assertEquals(ORGANIZATION_ID, registryEvent.getOrganizationId());
     Assertions.assertEquals(STREAM_ID, registryEvent.getStreamId());
+    Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
     Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
+    Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
+    Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
+    Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
     Assertions.assertEquals(event.getEventId(), registryEvent.getEventId());
     Assertions.assertEquals(event.getElement().getCategory(), registryEvent.getEventType());
     Assertions.assertEquals(SEND_NOTIFICATION_ID, registryEvent.getSendNotificationId());
@@ -290,7 +310,11 @@ class SendTimelineRegistryEventMapperTest {
 
     Assertions.assertEquals(ORGANIZATION_ID, registryEvent.getOrganizationId());
     Assertions.assertEquals(STREAM_ID, registryEvent.getStreamId());
+    Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
     Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
+    Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
+    Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
+    Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
     Assertions.assertEquals(event.getEventId(), registryEvent.getEventId());
     Assertions.assertEquals(event.getElement().getCategory(), registryEvent.getEventType());
     Assertions.assertEquals(SEND_NOTIFICATION_ID, registryEvent.getSendNotificationId());
@@ -340,7 +364,11 @@ class SendTimelineRegistryEventMapperTest {
 
     Assertions.assertEquals(ORGANIZATION_ID, registryEvent.getOrganizationId());
     Assertions.assertEquals(STREAM_ID, registryEvent.getStreamId());
+    Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
     Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
+    Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
+    Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
+    Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
     Assertions.assertEquals(event.getEventId(), registryEvent.getEventId());
     Assertions.assertEquals(event.getElement().getCategory(), registryEvent.getEventType());
     Assertions.assertEquals(SEND_NOTIFICATION_ID, registryEvent.getSendNotificationId());
@@ -406,6 +434,11 @@ class SendTimelineRegistryEventMapperTest {
       Assertions.assertEquals(RegistryOutcome.OK, registryEvent.getOutcome());
       Assertions.assertEquals("INTERNAL_EVENT", registryEvent.getBody());
       Assertions.assertEquals(sendNotification.getSendNotificationId(), registryEvent.getSendNotificationId());
+      Assertions.assertEquals(SUB_UNIT_CODE, registryEvent.getSubUnitCode());
+      Assertions.assertEquals(CAMPAIGN_ID, registryEvent.getCampaignId());
+      Assertions.assertEquals(EXTERNAL_CAMPAIGN_ID, registryEvent.getExternalCampaignId());
+      Assertions.assertEquals(TAXONOMY_CODE, registryEvent.getTaxonomyCode());
+      Assertions.assertEquals(RECIPIENTS_COUNT, registryEvent.getRecipientsCount());
 
       verify(receiptServiceMock).getByReceiptId(receiptId);
     }
