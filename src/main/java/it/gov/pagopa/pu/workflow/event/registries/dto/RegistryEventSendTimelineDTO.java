@@ -36,10 +36,12 @@ public class RegistryEventSendTimelineDTO {
 
   @NotNull
   private Long organizationId;
+  private String subUnitCode;
   @NotNull
   private String streamId;
   @NotNull
   private String campaignId;
+  private String externalCampaignId;
   @NotNull
   private String eventId;
   @NotNull
@@ -49,6 +51,8 @@ public class RegistryEventSendTimelineDTO {
   @NotNull
   private String notificationRequestId;
   private String iun;
+  private String taxonomyCode;
+  private Integer recipientsCount;
   private Integer recipientIndex;
   private String newStatus;
   private OffsetDateTime eventTimestamp;
