@@ -402,7 +402,7 @@ class SendTimelineRegistryEventMapperTest {
       Assertions.assertEquals(paymentDate, registryEvent.getEventTimestamp());
       Assertions.assertNull(registryEvent.getLegalFactIds());
       Assertions.assertEquals(RegistryOutcome.OK, registryEvent.getOutcome());
-      Assertions.assertEquals("INTERNAL_EVENT", registryEvent.getBody());
+      Assertions.assertEquals("{}", registryEvent.getBody());
 
       verify(receiptServiceMock).getByReceiptId(receiptId);
     }
