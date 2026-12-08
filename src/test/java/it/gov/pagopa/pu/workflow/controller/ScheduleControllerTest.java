@@ -14,6 +14,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -38,6 +40,9 @@ class ScheduleControllerTest {
     ScheduleEnum scheduleId = ScheduleEnum.PAYMENTS_REPORTING_PAGOPA_BROKERS_FETCH;
     ScheduleInfoDTO expectedResult = ScheduleInfoDTO.builder()
       .scheduleId(scheduleId)
+      .runningActions(List.of())
+      .recentActions(List.of())
+      .nextActionTimes(List.of())
       .build();
 
     when(serviceMock.getScheduleInfo(scheduleId))
