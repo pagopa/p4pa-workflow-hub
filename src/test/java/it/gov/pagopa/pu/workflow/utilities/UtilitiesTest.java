@@ -101,6 +101,18 @@ public class UtilitiesTest {
   }
 
   @Test
+  void givenActivityExceptionHavingApplicationFailureWithNoMessageWhenGetWorkflowExceptionMessageThenReturnItsType(){
+    // Given
+    RuntimeException exception = new ActivityFailure("X", 0, 0, "", "", null, "", ApplicationFailure.newFailure("","TYPE"));
+
+    // When
+    String result = Utilities.getWorkflowExceptionMessage(exception);
+
+    // Then
+    Assertions.assertEquals("TYPE", result);
+  }
+
+  @Test
   void givenOffsetDateTimeToInstantThenSuccess(){
     OffsetDateTime offsetDateTime = OffsetDateTime.of(2025, 1, 9, 10, 30, 0, 0, ZoneOffset.UTC);
     Instant expectedInstant = Instant.parse("2025-01-09T10:30:00Z");

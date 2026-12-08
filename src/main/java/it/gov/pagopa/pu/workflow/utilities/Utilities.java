@@ -44,7 +44,7 @@ public class Utilities {
   public static String getWorkflowExceptionMessage(Throwable e) {
     if (e instanceof ActivityFailure activityFailure) {
       if (activityFailure.getCause() instanceof ApplicationFailure applicationFailure) {
-        return applicationFailure.getOriginalMessage();
+        return org.apache.commons.lang3.StringUtils.firstNonBlank(applicationFailure.getOriginalMessage(), applicationFailure.getType());
       }
       return activityFailure.getMessage();
     }
