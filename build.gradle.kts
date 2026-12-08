@@ -26,6 +26,11 @@ java {
   }
 }
 
+tasks.withType<JavaCompile>().configureEach {
+  options.encoding = "UTF-8"
+  options.compilerArgs.addAll(listOf("-Xlint:unchecked", "-Xlint:deprecation"))
+}
+
 configurations {
   compileOnly {
     extendsFrom(configurations.annotationProcessor.get())
@@ -281,11 +286,27 @@ openApiGenerate {
       "LegalFactCategoryDTO" to "it.gov.pagopa.pu.sendnotification.dto.generated.LegalFactCategoryDTO"
     )
   )
+  schemaMappings.set(
+    mapOf(
+      "DebtPositionDTO" to "DebtPositionDTO",
+      "IngestionFlowFileType" to "IngestionFlowFileTypeEnum",
+      "ExportFileType" to "ExportFileTypeEnum",
+      "WfExecutionConfig" to "WfExecutionConfig",
+      "FineWfExecutionConfig" to "FineWfExecutionConfig",
+      "WorkflowTypeOrg" to "WorkflowTypeOrg",
+      "ScheduleEnum" to "ScheduleEnum",
+      "WorkflowExecutionStatus" to "WorkflowExecutionStatus",
+      "LegalFactCategoryDTO" to "LegalFactCategoryDTO"
+    )
+  )
   configOptions.set(
     mapOf(
+      "generateJsonIncludeAnnotations" to "true",
+      "generateJsonSetterNullsAnnotations" to "false",
       "dateLibrary" to "java8",
       "requestMappingMode" to "api_interface",
       "useSpringBoot4" to "true",
+      "useJspecify" to "true",
       "useJackson3" to "true",
       "interfaceOnly" to "true",
       "useTags" to "true",
@@ -323,6 +344,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "dateLibrary" to "java8",
       "serializableModel" to "true",
       "useSpringBoot4" to "true",
+      "useJspecify" to "true",
       "useJackson3" to "true",
       "useJakartaEe" to "true",
       "useOneOfInterfaces" to "true",
@@ -330,9 +352,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "serializationLibrary" to "jackson",
       "generateSupportingFiles" to "true",
       "generateConstructorWithAllArgs" to "true",
-      "generatedConstructorWithRequiredArgs" to "true",
-      "enumPropertyNaming" to "original",
-      "additionalModelTypeAnnotations" to "@lombok.experimental.SuperBuilder(toBuilder = true)"
+      "enumPropertyNaming" to "original"
     )
   )
   library.set("resttemplate")
