@@ -20,7 +20,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.*;
-import java.util.Optional;
 
 @Service
 @Slf4j
@@ -46,14 +45,6 @@ public class WorkflowServiceImpl implements WorkflowService {
         .setTaskQueue(taskQueue)
         .setWorkflowId(workflowId)
         .build());
-  }
-
-  @Override
-  public <T> T buildWorkflowStub(Class<T> workflowClass, String workflowId, Optional<String> runId) {
-    return workflowClient.newWorkflowStub(
-      workflowClass,
-      workflowId,
-      runId);
   }
 
   @Override
