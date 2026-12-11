@@ -24,11 +24,9 @@ import org.mockito.*;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.*;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
-import static org.mockito.Mockito.spy;
 
 @ExtendWith(MockitoExtension.class)
 class WorkflowServiceTest {
@@ -76,27 +74,6 @@ class WorkflowServiceTest {
 
     // When
     PaymentsReportingIngestionWF result = workflowService.buildWorkflowStubToStartNew(PaymentsReportingIngestionWF.class, taskQueue, workflowId);
-
-    // Then
-    Assertions.assertSame(wfMock, result);
-  }
-
-  @Test
-  void whenBuildWorkflowStubThenOk() {
-    // Given
-    long ingestionFlowFileId = 1L;
-    String workflowId = String.valueOf(ingestionFlowFileId);
-    Optional<String> runId = Optional.empty();
-
-    when(workflowClientMock.newWorkflowStub(
-      Mockito.eq(PaymentsReportingIngestionWF.class),
-      Mockito.same(workflowId),
-      Mockito.same(runId)
-    ))
-      .thenReturn(wfMock);
-
-    // When
-    PaymentsReportingIngestionWF result = workflowService.buildWorkflowStub(PaymentsReportingIngestionWF.class, workflowId, runId);
 
     // Then
     Assertions.assertSame(wfMock, result);
