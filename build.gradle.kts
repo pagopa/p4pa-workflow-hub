@@ -70,7 +70,7 @@ val openApiToolsVersion = "0.2.13"
 val httpClientVersion = "5.6.6"
 val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
-val lz4JavaVersion = "1.16.0"
+val kafkaClientVersion = "4.4.0"
 val springWolfAsyncApiVersion = "3.0.0"
 val springWolfUiAsyncApiVersion = "3.0.0"
 val micrometerOtelBridgeVersion = "1.8.0"
@@ -92,7 +92,7 @@ val hibernateCoreVersion = "7.1.18.Final"
 
 val p4paActivitiesVersion = "1.210.14"
 
-val springCloudDepsVersion = "2025.1.3"
+val springCloudDepsVersion = "2026.0.0"
 
 // CVE Security dependencies
 val jackson2DatabindVersion = "2.22.3"
@@ -121,10 +121,20 @@ dependencies {
     exclude(group = "org.glassfish.jaxb", module = "jaxb-core")
   }
   implementation("org.springframework.cloud:spring-cloud-starter-stream-kafka") {
-    exclude(group = "org.lz4", module = "lz4-java")
-      exclude(group = "org.xerial.snappy", module = "snappy-java")
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
-  implementation("at.yawk.lz4:lz4-java:$lz4JavaVersion")
+  implementation("io.github.springwolf:springwolf-kafka:$springWolfAsyncApiVersion") {
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
+  }
+  implementation("io.github.springwolf:springwolf-ui:$springWolfUiAsyncApiVersion")
+  implementation("io.github.springwolf:springwolf-web:$springWolfUiAsyncApiVersion")
+  implementation("io.github.springwolf:springwolf-cloud-stream:$springWolfAsyncApiVersion")
+  implementation("com.github.danielwegener:logback-kafka-appender:$kafkaAppender") {
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
+  }
+  implementation("org.apache.kafka:kafka-clients:$kafkaClientVersion") {
+    exclude(group = "org.xerial.snappy", module = "snappy-java")
+  }
   implementation("org.springframework.boot:spring-boot-starter-actuator")
   implementation("io.micrometer:micrometer-tracing-bridge-otel:$micrometerOtelBridgeVersion")
   implementation("io.micrometer:micrometer-registry-prometheus:$micrometerPrometheusVersion")
@@ -132,14 +142,6 @@ dependencies {
     exclude(group = "org.apache.commons", module = "commons-lang3")
   }
   implementation("org.apache.commons:commons-lang3:$commonsLang3Version")
-  implementation("com.github.danielwegener:logback-kafka-appender:$kafkaAppender") {
-    exclude(group = "org.lz4", module = "lz4-java")
-  }
-  implementation("io.github.springwolf:springwolf-kafka:$springWolfAsyncApiVersion") {
-    exclude(group = "org.lz4", module = "lz4-java")
-  }
-  implementation("io.github.springwolf:springwolf-ui:$springWolfUiAsyncApiVersion")
-  implementation("io.github.springwolf:springwolf-cloud-stream:$springWolfAsyncApiVersion")
   implementation("org.openapitools:jackson-databind-nullable:$openApiToolsVersion")
   implementation("org.mapstruct:mapstruct:$mapStructVersion")
   implementation("org.bouncycastle:bcprov-jdk18on:$bouncycastleVersion")
