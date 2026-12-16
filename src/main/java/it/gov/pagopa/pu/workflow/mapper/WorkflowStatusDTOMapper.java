@@ -1,7 +1,5 @@
 package it.gov.pagopa.pu.workflow.mapper;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.temporal.api.enums.v1.WorkflowExecutionStatus;
 import io.temporal.api.workflow.v1.WorkflowExecutionInfo;
 import io.temporal.client.WorkflowClient;
@@ -11,6 +9,8 @@ import it.gov.pagopa.pu.workflow.dto.generated.WorkflowStatusDTO;
 import it.gov.pagopa.pu.workflow.utilities.Utilities;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 @Service
 @Slf4j
@@ -51,7 +51,7 @@ public class WorkflowStatusDTOMapper {
       if(result!=null){
         out.setResult(objectMapper.writeValueAsString(result));
       }
-    } catch (JsonProcessingException e) {
+    } catch (JacksonException e) {
       log.error("Cannot serialize WF result of workflowId {}", workflowId, e);
     }
   }

@@ -124,6 +124,7 @@ dependencies {
     exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
   implementation("io.github.springwolf:springwolf-kafka:$springWolfAsyncApiVersion") {
+    exclude(group = "org.springframework.boot", module = "spring-boot-dependencies")
     exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
   implementation("io.github.springwolf:springwolf-ui:$springWolfUiAsyncApiVersion")
@@ -155,6 +156,7 @@ dependencies {
   implementation("org.apache.httpcomponents.core5:httpcore5:$httpCoreVersion")
   // Temporal
   implementation("io.temporal:temporal-spring-boot-starter:$temporalVersion") {
+    exclude(group = "org.springframework.boot", module = "spring-boot-dependencies")
     exclude(group = "com.google.protobuf", module = "protobuf-java")
     exclude(group = "com.google.protobuf", module = "protobuf-java-util")
     exclude(group = "io.grpc", module = "grpc-bom")
