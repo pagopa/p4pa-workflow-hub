@@ -86,9 +86,6 @@ val postgresJdbcVersion = "42.7.15"
 val podamVersion = "8.0.2.RELEASE"
 val caffeineVersion = "3.3.1"
 
-// Downgrading in order to handle List of enums in SpringDataRest exposed queries (see https://github.com/spring-projects/spring-data-commons/issues/3502)
-val hibernateCoreVersion = "7.1.18.Final"
-
 val p4paActivitiesVersion = "1.210.14"
 
 val springCloudDepsVersion = "2026.0.0"
@@ -116,9 +113,6 @@ dependencies {
   implementation("com.github.ben-manes.caffeine:caffeine:$caffeineVersion")
   implementation("org.springframework.boot:spring-boot-starter-hateoas")
   implementation("org.springframework.boot:spring-boot-starter-data-rest")
-  implementation("org.hibernate.orm:hibernate-core:$hibernateCoreVersion") {
-    exclude(group = "org.glassfish.jaxb", module = "jaxb-core")
-  }
   implementation("org.springframework.cloud:spring-cloud-starter-stream-kafka") {
     exclude(group = "org.apache.kafka", module = "kafka-clients")
   }
