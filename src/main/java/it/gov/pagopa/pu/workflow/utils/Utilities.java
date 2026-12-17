@@ -7,7 +7,7 @@ import io.temporal.workflow.Workflow;
 import it.gov.pagopa.pu.sendnotification.dto.generated.LegalFactsIdV20DTO;
 import it.gov.pagopa.pu.workflow.exception.custom.IllegalStateBusinessException;
 import org.mapstruct.Named;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import java.time.Duration;
@@ -22,7 +22,7 @@ import java.util.regex.Pattern;
 
 import static it.gov.pagopa.pu.workflow.utils.Constants.LEGAL_FACT_ID_PREFIX;
 
-@Component
+@Service
 public class Utilities {
 
   private Utilities() {

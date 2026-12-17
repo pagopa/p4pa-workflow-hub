@@ -14,13 +14,13 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.integration.support.MessageBuilder;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.Message;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-@Component
+@Service
 public class PaymentsProducerService {
 
   @Value("${spring.cloud.stream.bindings.paymentsProducer-out-0.binder}")
