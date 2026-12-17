@@ -4,6 +4,7 @@ import io.temporal.workflow.Workflow;
 import it.gov.pagopa.payhub.activities.activity.sendnotification.campaign.AlignSendCampaignActivity;
 import it.gov.pagopa.payhub.activities.activity.sendnotification.campaign.FetchSendCampaignsLastFullRecalculationDateActivity;
 import it.gov.pagopa.payhub.activities.activity.sendnotification.campaign.FetchUpdatedSendCampaignsActivity;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import it.gov.pagopa.pu.workflow.wf.pagopa.send.campaign.config.SendCampaignWfConfig;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -61,7 +62,7 @@ class AlignCountersUpdatedCampaignsWFImplTest {
   @Test
   void givenNoIdOfLatestAlignedCampaignWhenAlignCountersForUpdatedCampaignsThenAlign() {
     //GIVEN
-    OffsetDateTime lastFullRecalculationDate = OffsetDateTime.now(it.gov.pagopa.payhub.activities.util.Utilities.ZONEID);
+    OffsetDateTime lastFullRecalculationDate = OffsetDateTime.now(Constants.ZONEID);
     when(fetchSendCampaignsLastFullRecalculationDateActivityMock.fetchSendCampaignsLastFullRecalculationDate())
       .thenReturn(lastFullRecalculationDate);
     when(fetchUpdatedSendCampaignsActivityMock.fetchIdsForUpdatedSendCampaigns(lastFullRecalculationDate))
@@ -83,8 +84,8 @@ class AlignCountersUpdatedCampaignsWFImplTest {
   @Test
   void givenIdOfLatestAlignedCampaignWhenAlignCountersForUpdatedCampaignsThenAlignRemaining() {
     //GIVEN
-    OffsetDateTime lastFullRecalculationDate = OffsetDateTime.now(it.gov.pagopa.payhub.activities.util.Utilities.ZONEID);
-    OffsetDateTime newFullRecalculationDate = OffsetDateTime.now(it.gov.pagopa.payhub.activities.util.Utilities.ZONEID);
+    OffsetDateTime lastFullRecalculationDate = OffsetDateTime.now(Constants.ZONEID);
+    OffsetDateTime newFullRecalculationDate = OffsetDateTime.now(Constants.ZONEID);
     when(fetchUpdatedSendCampaignsActivityMock.fetchIdsForUpdatedSendCampaigns(lastFullRecalculationDate))
       .thenReturn(List.of("0","1","2","3"));
     try (MockedStatic<Workflow> workflowMock = Mockito.mockStatic(Workflow.class)) {
@@ -109,7 +110,7 @@ class AlignCountersUpdatedCampaignsWFImplTest {
       IntStream.rangeClosed(1, THRESHOLD_TEMPORAL_EVENTS_BEFORE_CONTINUE_AS_NEW + 1)
         .mapToObj(String::valueOf)
         .toList();
-    OffsetDateTime lastFullRecalculationDate = OffsetDateTime.now(it.gov.pagopa.payhub.activities.util.Utilities.ZONEID);
+    OffsetDateTime lastFullRecalculationDate = OffsetDateTime.now(Constants.ZONEID);
     when(fetchSendCampaignsLastFullRecalculationDateActivityMock.fetchSendCampaignsLastFullRecalculationDate())
       .thenReturn(lastFullRecalculationDate);
     when(fetchUpdatedSendCampaignsActivityMock.fetchIdsForUpdatedSendCampaigns(lastFullRecalculationDate))
@@ -136,7 +137,7 @@ class AlignCountersUpdatedCampaignsWFImplTest {
   @Test
   void givenErrorInAlignCampaignsWhenAlignCountersForUpdatedCampaignsThenSkipErrors() {
     //GIVEN
-    OffsetDateTime lastFullRecalculationDate = OffsetDateTime.now(it.gov.pagopa.payhub.activities.util.Utilities.ZONEID);
+    OffsetDateTime lastFullRecalculationDate = OffsetDateTime.now(Constants.ZONEID);
     when(fetchSendCampaignsLastFullRecalculationDateActivityMock.fetchSendCampaignsLastFullRecalculationDate())
       .thenReturn(lastFullRecalculationDate);
     when(fetchUpdatedSendCampaignsActivityMock.fetchIdsForUpdatedSendCampaigns(lastFullRecalculationDate))

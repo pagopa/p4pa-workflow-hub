@@ -70,7 +70,7 @@ public class SendNotificationEventsConsumerWFImpl implements SendNotificationEve
 
   @Override
   public String processingStreamEvents(SendStreamEventsDTO sendStreamEventsDTO) {
-    String traceId = it.gov.pagopa.payhub.activities.util.Utilities.getTraceId();
+    String traceId = it.gov.pagopa.payhub.activities.utils.Utilities.getTraceId();
     String sendStreamId = sendStreamEventsDTO.getSendStreamId();
     Map<String, List<StreamEventSummaryDTO>> notificationRequestIdToStreamEventsMap = new HashMap<>();
     String lastProcessedEventId = null;

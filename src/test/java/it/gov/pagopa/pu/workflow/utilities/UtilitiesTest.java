@@ -131,7 +131,7 @@ public class UtilitiesTest {
   void givenInstantToOffsetDateTimeThenSuccess(){
     Instant instant = Instant.parse("2025-01-09T10:30:00Z");
     OffsetDateTime expectedOffsetDateTime = OffsetDateTime.of(2025, 1, 9, 10, 30, 0, 0, ZoneOffset.UTC)
-      .atZoneSameInstant(it.gov.pagopa.payhub.activities.util.Utilities.ZONEID)
+      .atZoneSameInstant(it.gov.pagopa.payhub.activities.utils.Constants.ZONEID)
       .toOffsetDateTime();
 
     OffsetDateTime result = Utilities.instantToOffsetDateTime(instant);
@@ -176,7 +176,7 @@ public class UtilitiesTest {
   @Test
   void whenProtobufTimestamp2OffsetDateTimeThenReturnConversion(){
     // Given
-    OffsetDateTime now = OffsetDateTime.now(it.gov.pagopa.payhub.activities.util.Utilities.ZONEID);
+    OffsetDateTime now = OffsetDateTime.now(it.gov.pagopa.payhub.activities.utils.Constants.ZONEID);
     Timestamp ts = Timestamp.newBuilder()
       .setSeconds(now.toEpochSecond())
       .setNanos(now.getNano())
@@ -268,7 +268,7 @@ public class UtilitiesTest {
   void getWorkflowDeterministicOffsetDateTime() {
     //GIVEN
     OffsetDateTime expectedWorkflowDeterministicOffsetDateTime = Instant.parse("2026-01-01T00:00:00.000Z")
-      .atZone(it.gov.pagopa.payhub.activities.util.Utilities.ZONEID)
+      .atZone(it.gov.pagopa.payhub.activities.utils.Constants.ZONEID)
       .toOffsetDateTime();
     try (MockedStatic<Workflow> workflowMock = Mockito.mockStatic(Workflow.class)) {
       workflowMock.when(Workflow::currentTimeMillis)

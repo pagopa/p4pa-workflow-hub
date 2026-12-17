@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.workflow.wf.pagopa.send.delete.wfsendlegalfact;
 import io.temporal.spring.boot.WorkflowImpl;
 import io.temporal.workflow.Workflow;
 import it.gov.pagopa.payhub.activities.activity.sendnotification.delete.DeleteSendLegalFactFileActivity;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import it.gov.pagopa.pu.workflow.config.temporal.TemporalWFImplementationCustomizer;
 import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.pagopa.send.delete.config.DeleteSendLegalFactFileWfConfig;
@@ -46,7 +46,7 @@ public class DeleteSendLegalFactFileWFImpl implements DeleteSendLegalFactFileWF,
   private void waitForNextExpirationDate(String sendNotificationId, OffsetDateTime nextFileExpirationDate) {
     OffsetDateTime now = OffsetDateTime.ofInstant(
       Instant.ofEpochMilli(Workflow.currentTimeMillis()),
-      Utilities.ZONEID
+      Constants.ZONEID
     );
     Duration waitDuration = Duration.between(now, nextFileExpirationDate);
 

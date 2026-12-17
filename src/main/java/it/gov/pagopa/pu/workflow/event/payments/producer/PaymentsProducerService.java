@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.workflow.event.payments.producer;
 
 import it.gov.pagopa.payhub.activities.dto.debtposition.DebtPositionIoNotificationDTO;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionDTO;
 import it.gov.pagopa.pu.workflow.dto.PaymentEventRequestDTO;
 import it.gov.pagopa.pu.workflow.event.payments.dto.PaymentEventDTO;
@@ -59,7 +59,7 @@ public class PaymentsProducerService {
           .eventId(eventId)
           .traceId(MDC.get("traceId"))
           .eventType(paymentEventRequest.getPaymentEventType())
-          .eventDateTime(OffsetDateTime.now(Utilities.ZONEID))
+          .eventDateTime(OffsetDateTime.now(Constants.ZONEID))
           .payload(payload)
           .eventDescription(paymentEventRequest.getEventDescription())
           .build())

@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.workflow;
 
 import it.gov.pagopa.payhub.activities.aspect.NotRetryableActivityExceptionHandlerAspect;
 import it.gov.pagopa.payhub.activities.performancelogger.ApiRequestPerformanceLogger;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.webmvc.autoconfigure.error.ErrorMvcAutoConfiguration;
@@ -25,7 +25,7 @@ import java.util.TimeZone;
 public class WorkflowApplication {
 
   public static void main(String[] args) {
-    TimeZone.setDefault(Utilities.DEFAULT_TIMEZONE);
+    TimeZone.setDefault(Constants.DEFAULT_TIMEZONE);
     SpringApplication.run(WorkflowApplication.class, args);
   }
 

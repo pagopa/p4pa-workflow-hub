@@ -58,7 +58,7 @@ public class Utilities {
 
   @Named("instantToOffsetDateTime")
   public static OffsetDateTime instantToOffsetDateTime(Instant instant) {
-    return instant != null ? instant.atZone(it.gov.pagopa.payhub.activities.util.Utilities.ZONEID).toOffsetDateTime() : null;
+    return instant != null ? instant.atZone(it.gov.pagopa.payhub.activities.utils.Constants.ZONEID).toOffsetDateTime() : null;
   }
 
   @Named("offsetDateTimeToLocalDateTime")
@@ -68,7 +68,7 @@ public class Utilities {
 
   public static OffsetDateTime protobufTimestamp2OffsetDateTime(Timestamp ts) {
     if (ts.getSeconds() > 0) {
-      return Instant.ofEpochSecond(ts.getSeconds(), ts.getNanos()).atZone(it.gov.pagopa.payhub.activities.util.Utilities.ZONEID).toOffsetDateTime();
+      return Instant.ofEpochSecond(ts.getSeconds(), ts.getNanos()).atZone(it.gov.pagopa.payhub.activities.utils.Constants.ZONEID).toOffsetDateTime();
     } else {
       return null;
     }
@@ -113,7 +113,7 @@ public class Utilities {
   public static OffsetDateTime getWorkflowDeterministicOffsetDateTime() {
     return OffsetDateTime.ofInstant(
       Instant.ofEpochMilli(Workflow.currentTimeMillis()),
-      it.gov.pagopa.payhub.activities.util.Utilities.ZONEID
+      it.gov.pagopa.payhub.activities.utils.Constants.ZONEID
     );
   }
 }

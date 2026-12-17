@@ -126,7 +126,7 @@ public class SendTimelineRegistryEventMapper {
       .registryOrigin(REGISTRY_ORIGIN)
       .registryType(REGISTRY_SEND)
       .dateTime(OffsetDateTime.now())
-      .traceId(it.gov.pagopa.payhub.activities.util.Utilities.getTraceId())
+      .traceId(it.gov.pagopa.payhub.activities.utils.Utilities.getTraceId())
       .eventSubType(RegistryEventSubType.RESP)
       .requestorId(REQUESTOR_ID_PAYMENT)
       .grantorId(workflowId)
