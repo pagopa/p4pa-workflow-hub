@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.workflow.service.wf.debtposition.sync.config;
 import it.gov.pagopa.payhub.activities.dto.debtposition.syncwfconfig.GenericWfExecutionConfig;
 import it.gov.pagopa.payhub.activities.dto.debtposition.syncwfconfig.WfExecutionConfig;
 import it.gov.pagopa.pu.workflow.exception.custom.IllegalStateBusinessException;
-import it.gov.pagopa.pu.workflow.utilities.ErrorCodeConstants;
+import it.gov.pagopa.pu.workflow.utils.ErrorCodeConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;

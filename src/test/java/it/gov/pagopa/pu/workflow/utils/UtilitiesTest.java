@@ -1,4 +1,4 @@
-package it.gov.pagopa.pu.workflow.utilities;
+package it.gov.pagopa.pu.workflow.utils;
 
 import com.google.protobuf.Timestamp;
 import io.temporal.failure.ActivityFailure;

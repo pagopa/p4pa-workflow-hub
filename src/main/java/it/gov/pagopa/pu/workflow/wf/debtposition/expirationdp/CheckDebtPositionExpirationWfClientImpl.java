@@ -3,14 +3,14 @@ package it.gov.pagopa.pu.workflow.wf.debtposition.expirationdp;
 import it.gov.pagopa.pu.workflow.dto.generated.WorkflowCreatedDTO;
 import it.gov.pagopa.pu.workflow.service.temporal.WorkflowClientService;
 import it.gov.pagopa.pu.workflow.service.temporal.WorkflowService;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.debtposition.expirationdp.wfexpiration.CheckDebtPositionExpirationWF;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 
-import static it.gov.pagopa.pu.workflow.utilities.Utilities.generateWorkflowId;
+import static it.gov.pagopa.pu.workflow.utils.Utilities.generateWorkflowId;
 
 @Slf4j
 @Service

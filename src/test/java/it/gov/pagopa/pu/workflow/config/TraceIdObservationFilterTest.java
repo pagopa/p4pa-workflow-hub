@@ -1,6 +1,6 @@
 package it.gov.pagopa.pu.workflow.config;
 
-import it.gov.pagopa.pu.workflow.utilities.UtilitiesTest;
+import it.gov.pagopa.pu.workflow.utils.UtilitiesTest;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

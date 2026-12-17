@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.workflow.wf.ingestionflow;
 import io.temporal.workflow.Workflow;
 import it.gov.pagopa.payhub.activities.activity.ingestionflow.IngestionFlowFileProcessingLockerActivity;
 import it.gov.pagopa.payhub.activities.dto.ingestion.IngestionFlowFileResult;
-import it.gov.pagopa.pu.workflow.utilities.Constants;
+import it.gov.pagopa.pu.workflow.utils.Constants;
 import lombok.extern.slf4j.Slf4j;
 
 import java.time.Duration;

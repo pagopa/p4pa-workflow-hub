@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static it.gov.pagopa.pu.workflow.mapper.SendTimelineRegistryEventMapper.*;
-import static it.gov.pagopa.pu.workflow.utilities.Utilities.generateWorkflowId;
+import static it.gov.pagopa.pu.workflow.utils.Utilities.generateWorkflowId;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 

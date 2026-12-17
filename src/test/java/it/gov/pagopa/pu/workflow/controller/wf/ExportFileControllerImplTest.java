@@ -5,7 +5,7 @@ import it.gov.pagopa.pu.processexecutions.dto.generated.ExportFile;
 import it.gov.pagopa.pu.processexecutions.dto.generated.ExportFile.ExportFileTypeEnum;
 import it.gov.pagopa.pu.workflow.dto.generated.WorkflowCreatedDTO;
 import it.gov.pagopa.pu.workflow.service.wf.exportfile.ExportFileService;
-import it.gov.pagopa.pu.workflow.utilities.SecurityUtils;
+import it.gov.pagopa.pu.workflow.utils.SecurityUtils;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;

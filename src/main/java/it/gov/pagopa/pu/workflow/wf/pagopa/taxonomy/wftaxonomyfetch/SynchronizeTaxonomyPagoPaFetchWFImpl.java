@@ -4,7 +4,7 @@ package it.gov.pagopa.pu.workflow.wf.pagopa.taxonomy.wftaxonomyfetch;
 import io.temporal.spring.boot.WorkflowImpl;
 import it.gov.pagopa.payhub.activities.activity.taxonomy.SynchronizeTaxonomyActivity;
 import it.gov.pagopa.pu.workflow.config.temporal.TemporalWFImplementationCustomizer;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.pagopa.taxonomy.config.SynchronizeTaxonomyPagoPaFetchWfConfig;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeansException;

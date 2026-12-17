@@ -1,17 +1,15 @@
 package it.gov.pagopa.pu.workflow.wf.debtposition.iban.activity;
 
 import io.temporal.spring.boot.ActivityImpl;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.debtposition.iban.MassiveDebtPositionWFClient;
 import it.gov.pagopa.pu.workflow.wf.debtposition.iban.dto.MassiveIbanUpdateToSyncSignalDTO;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 
 @Service
-@Slf4j
 @ActivityImpl(taskQueues = TaskQueueConstants.TASK_QUEUE_DP_LOW_PRIORITY_LOCAL)
 public class ScheduleToSyncMassiveIbanUpdateWFActivityImpl implements ScheduleToSyncMassiveIbanUpdateWFActivity {
   private final MassiveDebtPositionWFClient massiveDebtPositionWFClient;

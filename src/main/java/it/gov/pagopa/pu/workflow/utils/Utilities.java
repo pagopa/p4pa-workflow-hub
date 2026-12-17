@@ -1,4 +1,4 @@
-package it.gov.pagopa.pu.workflow.utilities;
+package it.gov.pagopa.pu.workflow.utils;
 
 import com.google.protobuf.Timestamp;
 import io.temporal.failure.ActivityFailure;
@@ -20,7 +20,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static it.gov.pagopa.pu.workflow.utilities.Constants.LEGAL_FACT_ID_PREFIX;
+import static it.gov.pagopa.pu.workflow.utils.Constants.LEGAL_FACT_ID_PREFIX;
 
 @Component
 public class Utilities {

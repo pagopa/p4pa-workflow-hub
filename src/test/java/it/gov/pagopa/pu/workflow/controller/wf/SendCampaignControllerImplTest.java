@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.workflow.controller.wf;
 import io.micrometer.tracing.Tracer;
 import it.gov.pagopa.pu.workflow.dto.generated.WorkflowCreatedDTO;
 import it.gov.pagopa.pu.workflow.service.wf.send.campaign.SendCampaignService;
-import it.gov.pagopa.pu.workflow.utilities.SecurityUtils;
+import it.gov.pagopa.pu.workflow.utils.SecurityUtils;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;

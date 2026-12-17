@@ -5,7 +5,7 @@ import it.gov.pagopa.payhub.activities.activity.classifications.ClearClassifyIud
 import it.gov.pagopa.payhub.activities.activity.classifications.IudClassificationActivity;
 import it.gov.pagopa.payhub.activities.dto.classifications.IudClassificationActivityResult;
 import it.gov.pagopa.pu.workflow.service.temporal.WorkflowServiceImpl;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.classification.iud.config.IudClassificationWfConfig;
 import it.gov.pagopa.pu.workflow.wf.classification.iud.dto.IudClassificationNotifyPaymentNotificationSignalDTO;
 import it.gov.pagopa.pu.workflow.wf.classification.iud.dto.IudClassificationNotifyReceiptSignalDTO;

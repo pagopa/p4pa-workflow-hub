@@ -9,7 +9,7 @@ import it.gov.pagopa.pu.workflow.model.WorkflowTypeOrg;
 import it.gov.pagopa.pu.workflow.repository.DebtPositionWorkflowTypeRepository;
 import it.gov.pagopa.pu.workflow.repository.WorkflowTypeOrgRepository;
 import it.gov.pagopa.pu.workflow.service.DataCipherService;
-import it.gov.pagopa.pu.workflow.utilities.ErrorCodeConstants;
+import it.gov.pagopa.pu.workflow.utils.ErrorCodeConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 

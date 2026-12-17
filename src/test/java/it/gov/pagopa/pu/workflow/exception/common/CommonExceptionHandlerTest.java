@@ -6,7 +6,7 @@ import it.gov.pagopa.pu.workflow.config.json.JsonConfig;
 import it.gov.pagopa.pu.workflow.dto.generated.ErrorFieldDTO;
 import it.gov.pagopa.pu.workflow.exception.WorkflowExceptionHandler;
 import it.gov.pagopa.pu.workflow.exception.transcoder.handler.ConstraintViolationExceptionMessageTranscoderTest;
-import it.gov.pagopa.pu.workflow.utilities.UtilitiesTest;
+import it.gov.pagopa.pu.workflow.utils.UtilitiesTest;
 import it.gov.pagopa.pu.workflow.utils.TestUtils;
 import jakarta.persistence.RollbackException;
 import jakarta.servlet.ServletException;
