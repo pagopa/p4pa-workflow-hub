@@ -381,7 +381,7 @@ class SendEventStreamProcessingServiceImplTest {
 
   private static SendNotificationDTO buildSendNotification() {
     SendNotificationDTO sendNotificationDTO = new SendNotificationDTO();
-    sendNotificationDTO.setPayments(List.of(new SendNotificationPaymentsDTO()));
+    sendNotificationDTO.setPayments(List.of(new SendNotificationPaymentsDTO(1L, List.of("nav"), null)));
     return sendNotificationDTO;
   }
 
