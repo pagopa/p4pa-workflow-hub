@@ -9,7 +9,11 @@ public class SendNotification2DebtPositionSendNotificationsMapper {
   private SendNotification2DebtPositionSendNotificationsMapper() {}
 
   public static List<DebtPositionSendNotificationDTO> map(SendNotificationDTO sendNotificationDTO) {
+    if(sendNotificationDTO == null) {
+      return List.of();
+    }
     return sendNotificationDTO.getPayments().stream()
+      .filter(p -> p.getDebtPositionId() != null)
       .map(p -> (DebtPositionSendNotificationDTO) DebtPositionSendNotificationDTO.builder()
         .sendNotificationId(sendNotificationDTO.getSendNotificationId())
         .organizationId(sendNotificationDTO.getOrganizationId())
