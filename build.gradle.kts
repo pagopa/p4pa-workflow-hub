@@ -350,5 +350,5 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
       "enumPropertyNaming" to "original"
     )
   )
-  library.set("resttemplate")
+  library.set("restclient")
 }
