@@ -1,4 +1,4 @@
-package it.gov.pagopa.pu.workflow.utilities;
+package it.gov.pagopa.pu.workflow.utils;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;

@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.workflow.wf.debtposition.iban;
 import it.gov.pagopa.pu.workflow.dto.generated.WorkflowCreatedDTO;
 import it.gov.pagopa.pu.workflow.service.temporal.WorkflowClientService;
 import it.gov.pagopa.pu.workflow.service.temporal.WorkflowService;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.debtposition.iban.dto.MassiveIbanUpdateToSyncSignalDTO;
 import it.gov.pagopa.pu.workflow.wf.debtposition.iban.wfmassiveibanupdate.MassiveIbanUpdateWF;
 
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 
-import static it.gov.pagopa.pu.workflow.utilities.Utilities.generateWorkflowId;
+import static it.gov.pagopa.pu.workflow.utils.Utilities.generateWorkflowId;
 
 @Slf4j
 @Service

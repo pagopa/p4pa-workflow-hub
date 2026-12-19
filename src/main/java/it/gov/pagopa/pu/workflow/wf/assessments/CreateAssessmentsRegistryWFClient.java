@@ -1,17 +1,16 @@
 package it.gov.pagopa.pu.workflow.wf.assessments;
 
-import static it.gov.pagopa.pu.workflow.utilities.Utilities.generateWorkflowId;
-
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionDTO;
 import it.gov.pagopa.pu.workflow.service.temporal.WorkflowClientService;
 import it.gov.pagopa.pu.workflow.service.temporal.WorkflowService;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.assessments.wfassessments.CreateAssessmentsRegistryWF;
-import java.util.List;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-@Slf4j
+import java.util.List;
+
+import static it.gov.pagopa.pu.workflow.utils.Utilities.generateWorkflowId;
+
 @Service
 public class CreateAssessmentsRegistryWFClient {
 

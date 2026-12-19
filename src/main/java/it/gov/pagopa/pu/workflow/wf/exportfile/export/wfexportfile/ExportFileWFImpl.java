@@ -13,8 +13,8 @@ import it.gov.pagopa.pu.workflow.config.temporal.TemporalWFImplementationCustomi
 import it.gov.pagopa.pu.workflow.dto.ExportDataDTO;
 import it.gov.pagopa.pu.workflow.enums.DataEventType;
 import it.gov.pagopa.pu.workflow.event.dataevents.dto.DataEventRequestDTO;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
-import it.gov.pagopa.pu.workflow.utilities.Utilities;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.Utilities;
 import it.gov.pagopa.pu.workflow.wf.exportfile.export.activity.NotifyExportActivity;
 import it.gov.pagopa.pu.workflow.wf.exportfile.export.activity.ScheduleExportFileExpirationActivity;
 import it.gov.pagopa.pu.workflow.wf.exportfile.export.config.ExportFileWFConfig;
@@ -26,7 +26,7 @@ import org.springframework.context.ApplicationContextAware;
 
 import java.time.LocalDate;
 
-import static it.gov.pagopa.payhub.activities.util.Utilities.toOffsetDateTimeEndOfTheDay;
+import static it.gov.pagopa.payhub.activities.utils.Utilities.toOffsetDateTimeEndOfTheDay;
 
 @Slf4j
 @WorkflowImpl(taskQueues = TaskQueueConstants.TASK_QUEUE_EXPORT_MEDIUM_PRIORITY)

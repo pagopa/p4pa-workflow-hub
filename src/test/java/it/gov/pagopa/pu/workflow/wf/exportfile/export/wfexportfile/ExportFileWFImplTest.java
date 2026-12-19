@@ -25,7 +25,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 import java.time.Duration;
 import java.time.LocalDate;
 
-import static it.gov.pagopa.payhub.activities.util.Utilities.toOffsetDateTimeEndOfTheDay;
+import static it.gov.pagopa.payhub.activities.utils.Utilities.toOffsetDateTimeEndOfTheDay;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 

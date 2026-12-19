@@ -7,12 +7,10 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionDTO;
 import it.gov.pagopa.pu.workflow.dto.PaymentEventRequestDTO;
 import it.gov.pagopa.pu.workflow.dto.generated.WorkflowCreatedDTO;
 import it.gov.pagopa.pu.workflow.service.wf.debtposition.sync.complete.generic.DebtPositionGenericSyncService;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import org.springframework.stereotype.Service;
 
 @Service
-@Slf4j
 @ActivityImpl(taskQueues = TaskQueueConstants.TASK_QUEUE_DP_RESERVED_CUSTOM_SYNC_LOCAL)
 public class InvokeSyncDebtPositionActivityImpl implements InvokeSyncDebtPositionActivity {
 

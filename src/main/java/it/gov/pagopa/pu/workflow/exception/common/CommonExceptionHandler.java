@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.workflow.exception.common;
 
 import it.gov.pagopa.payhub.activities.exception.common.*;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Utilities;
 import it.gov.pagopa.pu.workflow.dto.generated.ErrorFieldDTO;
 import it.gov.pagopa.pu.workflow.dto.generated.WorkflowErrorDTO;
 import it.gov.pagopa.pu.workflow.exception.transcoder.ExceptionMessageTranscoded;

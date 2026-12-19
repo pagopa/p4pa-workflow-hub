@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.workflow.config;
 
-import it.gov.pagopa.pu.workflow.utilities.SecurityUtils;
-import it.gov.pagopa.pu.workflow.utilities.SecurityUtilsTest;
+import it.gov.pagopa.pu.workflow.utils.SecurityUtils;
+import it.gov.pagopa.pu.workflow.utils.SecurityUtilsTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

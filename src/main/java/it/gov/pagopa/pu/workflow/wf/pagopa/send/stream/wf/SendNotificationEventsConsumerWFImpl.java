@@ -9,7 +9,7 @@ import it.gov.pagopa.payhub.activities.exception.sendnotification.SendStreamSkip
 import it.gov.pagopa.pu.sendnotification.dto.generated.*;
 import it.gov.pagopa.pu.workflow.config.temporal.TemporalWFImplementationCustomizer;
 import it.gov.pagopa.pu.workflow.dto.SendStreamEventsDTO;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.pagopa.send.create.config.SendNotificationProcessWfConfig;
 import it.gov.pagopa.pu.workflow.wf.pagopa.send.stream.activity.PublishSendTimelineEventActivity;
 import it.gov.pagopa.pu.workflow.wf.pagopa.send.stream.config.SendNotificationStreamWfConfig;
@@ -70,7 +70,7 @@ public class SendNotificationEventsConsumerWFImpl implements SendNotificationEve
 
   @Override
   public String processingStreamEvents(SendStreamEventsDTO sendStreamEventsDTO) {
-    String traceId = it.gov.pagopa.payhub.activities.util.Utilities.getTraceId();
+    String traceId = it.gov.pagopa.payhub.activities.utils.Utilities.getTraceId();
     String sendStreamId = sendStreamEventsDTO.getSendStreamId();
     Map<String, List<StreamEventSummaryDTO>> notificationRequestIdToStreamEventsMap = new HashMap<>();
     String lastProcessedEventId = null;

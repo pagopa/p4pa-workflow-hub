@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.workflow.service.temporal;
 
 import io.temporal.client.WorkflowOptions;
 import io.temporal.client.schedules.*;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import it.gov.pagopa.pu.workflow.dto.generated.RecentScheduleExecutionInfoDTO;
 import it.gov.pagopa.pu.workflow.dto.generated.ScheduleInfoDTO;
 import it.gov.pagopa.pu.workflow.dto.generated.WorkflowStatusDTO;
@@ -86,7 +86,7 @@ public class WorkflowScheduleServiceImpl implements WorkflowScheduleService {
 
     ScheduleSpec scheduleSpec = ScheduleSpec.newBuilder()
       .setCronExpressions(List.of(cronExpression))
-      .setTimeZoneName(Utilities.ZONEID.getId())
+      .setTimeZoneName(Constants.ZONEID.getId())
       .build();
 
     Schedule schedule = Schedule.newBuilder()

@@ -1,16 +1,14 @@
 package it.gov.pagopa.pu.workflow.service.wf.debtposition.sync.config;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import it.gov.pagopa.payhub.activities.dto.debtposition.syncwfconfig.GenericWfExecutionConfig;
 import it.gov.pagopa.payhub.activities.dto.debtposition.syncwfconfig.WfExecutionConfig;
 import it.gov.pagopa.pu.workflow.exception.custom.IllegalStateBusinessException;
-import it.gov.pagopa.pu.workflow.utilities.ErrorCodeConstants;
+import it.gov.pagopa.pu.workflow.utils.ErrorCodeConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
-import java.io.IOException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 @Slf4j
 @Service
@@ -42,7 +40,7 @@ public class WfExecutionConfigMergeService {
   private WfExecutionConfig clone(WfExecutionConfig wfConfig) {
     try {
       return objectMapper.readValue(objectMapper.writeValueAsString(wfConfig), wfConfig.getClass());
-    } catch (JsonProcessingException e) {
+    } catch (JacksonException e) {
       throw new IllegalStateBusinessException(ErrorCodeConstants.ERROR_CODE_INVALID_EXECUTION_CONFIG, "Cannot clone WfExecutionConfig class " + wfConfig.getClass().getSimpleName(), e);
     }
   }
@@ -59,7 +57,7 @@ public class WfExecutionConfigMergeService {
         objectMapper.readerForUpdating(defaultValues)
           .readValue(objectMapper.writeValueAsString(wfExecutionConfig)),
         defaultConfig.getClass());
-    } catch (IOException e) {
+    } catch (JacksonException e) {
       throw new IllegalStateBusinessException(ErrorCodeConstants.ERROR_CODE_INVALID_EXECUTION_CONFIG, "Cannot merge WfExecutionConfig from class " + wfExecutionConfig.getClass().getSimpleName() + " to class " + defaultConfig.getClass().getSimpleName(), e);
     }
   }

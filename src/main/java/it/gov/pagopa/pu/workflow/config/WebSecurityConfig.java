@@ -2,8 +2,8 @@ package it.gov.pagopa.pu.workflow.config;
 
 import com.nimbusds.jose.JOSEObjectType;
 import com.nimbusds.jose.proc.DefaultJOSEObjectTypeVerifier;
-import it.gov.pagopa.pu.workflow.utilities.CertUtils;
-import it.gov.pagopa.pu.workflow.utilities.SecurityUtils;
+import it.gov.pagopa.pu.workflow.utils.CertUtils;
+import it.gov.pagopa.pu.workflow.utils.SecurityUtils;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

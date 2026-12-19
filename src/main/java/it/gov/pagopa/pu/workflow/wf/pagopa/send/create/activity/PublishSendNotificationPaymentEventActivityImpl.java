@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.workflow.wf.pagopa.send.create.activity;
 import io.temporal.spring.boot.ActivityImpl;
 import it.gov.pagopa.pu.workflow.dto.PaymentEventRequestDTO;
 import it.gov.pagopa.pu.workflow.event.payments.producer.PaymentsProducerService;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.pagopa.send.create.dto.DebtPositionSendNotificationDTO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

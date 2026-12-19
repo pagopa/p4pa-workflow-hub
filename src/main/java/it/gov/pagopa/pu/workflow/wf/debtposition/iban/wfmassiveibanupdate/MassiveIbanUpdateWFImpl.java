@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.workflow.wf.debtposition.iban.wfmassiveibanupdate;
 import io.temporal.spring.boot.WorkflowImpl;
 import it.gov.pagopa.payhub.activities.activity.debtposition.iban.MassiveIbanUpdateActivity;
 import it.gov.pagopa.pu.workflow.config.temporal.TemporalWFImplementationCustomizer;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.debtposition.iban.activity.ScheduleToSyncMassiveIbanUpdateWFActivity;
 import it.gov.pagopa.pu.workflow.wf.debtposition.iban.config.MassiveIbanUpdateWFConfig;
 import lombok.extern.slf4j.Slf4j;

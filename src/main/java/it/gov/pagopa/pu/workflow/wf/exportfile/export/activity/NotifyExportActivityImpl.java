@@ -4,7 +4,7 @@ import io.temporal.spring.boot.ActivityImpl;
 import it.gov.pagopa.pu.workflow.dto.ExportDataDTO;
 import it.gov.pagopa.pu.workflow.event.dataevents.dto.DataEventRequestDTO;
 import it.gov.pagopa.pu.workflow.event.dataevents.producer.DataEventsProducerService;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
