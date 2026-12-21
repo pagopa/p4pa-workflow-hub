@@ -7,10 +7,9 @@ import it.gov.pagopa.pu.organization.client.generated.*;
 import it.gov.pagopa.pu.organization.dto.generated.OrganizationErrorDTO;
 import it.gov.pagopa.pu.organization.generated.ApiClient;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.context.annotation.Import;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 @Service

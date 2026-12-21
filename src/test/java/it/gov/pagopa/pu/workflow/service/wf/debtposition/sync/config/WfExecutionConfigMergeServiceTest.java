@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 
 class WfExecutionConfigMergeServiceTest {
 
-  private final WfExecutionConfigMergeService service = new WfExecutionConfigMergeService(new JsonConfig().objectMapper());
+  private final WfExecutionConfigMergeService service = new WfExecutionConfigMergeService(new JsonConfig().objectMapperJackson3());
 
   @Test
   void givenNullInputsWhenMergeThenNull(){
