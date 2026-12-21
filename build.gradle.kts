@@ -86,7 +86,7 @@ val postgresJdbcVersion = "42.7.15"
 val podamVersion = "8.0.2.RELEASE"
 val caffeineVersion = "3.3.1"
 
-val p4paActivitiesVersion = "1.210.16"
+val p4paActivitiesVersion = "1.210.17"
 
 val springCloudDepsVersion = "2026.0.0"
 
