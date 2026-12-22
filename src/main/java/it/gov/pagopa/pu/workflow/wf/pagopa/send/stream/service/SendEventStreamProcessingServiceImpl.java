@@ -1,6 +1,9 @@
 package it.gov.pagopa.pu.workflow.wf.pagopa.send.stream.service;
 
-import it.gov.pagopa.payhub.activities.activity.sendnotification.stream.processing.*;
+import it.gov.pagopa.payhub.activities.activity.sendnotification.stream.processing.FetchSendLegalFactActivity;
+import it.gov.pagopa.payhub.activities.activity.sendnotification.stream.processing.SendNotificationDateRetrieveActivity;
+import it.gov.pagopa.payhub.activities.activity.sendnotification.stream.processing.UpdateSendNotificationStatusActivity;
+import it.gov.pagopa.payhub.activities.activity.sendnotification.stream.processing.ValidateSendNotificationStatusActivity;
 import it.gov.pagopa.pu.sendnotification.dto.generated.LegalFactCategoryDTO;
 import it.gov.pagopa.pu.sendnotification.dto.generated.NotificationStatus;
 import it.gov.pagopa.pu.sendnotification.dto.generated.ProgressResponseElementV28DTO;
@@ -57,7 +60,11 @@ public class SendEventStreamProcessingServiceImpl implements SendEventStreamProc
 
     return switch (streamEvent.getNewStatus()) {
       case ACCEPTED -> {
-        sendNotification = this.validateSendNotificationStatusActivity.validateSendNotificationStatus(streamEvent.getNotificationRequestId());
+        if (sendNotification.getStatus() != NotificationStatus.IN_VALIDATION && sendNotification.getIun() != null) {
+          log.info("Skipping late ACCEPTED event. Notification with notificationRequestId {} already has iun and status {}", streamEvent.getNotificationRequestId(), sendNotification.getStatus());
+          yield streamEvent.getEventId();
+        }
+        sendNotification =this.validateSendNotificationStatusActivity.validateSendNotificationStatus(streamEvent.getNotificationRequestId());
         this.publishSendEvent(sendNotification, new PaymentEventRequestDTO(PaymentEventType.SEND_NOTIFICATION_CREATED, null));
         startDeleteSendNotificationFileActivity.startDeleteSendNotificationExpiredFiles(sendNotification.getSendNotificationId());
         yield streamEvent.getEventId();
