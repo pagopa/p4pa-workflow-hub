@@ -2,15 +2,14 @@ package it.gov.pagopa.pu.workflow.wf.ingestionflow.treasury.poste.wfingestion;
 
 import io.temporal.spring.boot.WorkflowImpl;
 import it.gov.pagopa.payhub.activities.dto.ingestion.treasury.TreasuryIufIngestionFlowFileResult;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.ingestionflow.BaseIngestionFlowFileWFImpl;
 import it.gov.pagopa.pu.workflow.wf.ingestionflow.treasury.activity.NotifyTreasuryToIufClassificationActivity;
 import it.gov.pagopa.pu.workflow.wf.ingestionflow.treasury.poste.config.TreasuryPosteIngestionWFConfig;
-import java.util.function.Function;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationContext;
 
-@Slf4j
+import java.util.function.Function;
+
 @WorkflowImpl(taskQueues = TaskQueueConstants.TASK_QUEUE_IMPORT_MEDIUM_PRIORITY)
 public class TreasuryPosteIngestionWFImpl extends
   BaseIngestionFlowFileWFImpl<TreasuryIufIngestionFlowFileResult> implements

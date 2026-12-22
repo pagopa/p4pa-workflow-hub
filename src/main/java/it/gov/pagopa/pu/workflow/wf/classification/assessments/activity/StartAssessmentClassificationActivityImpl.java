@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.workflow.wf.classification.assessments.activity;
 
 import io.temporal.spring.boot.ActivityImpl;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.classification.assessments.ClassifyAssessmentsWFClient;
 import it.gov.pagopa.pu.workflow.wf.classification.assessments.dto.ClassifyAssessmentStartSignalDTO;
 import lombok.extern.slf4j.Slf4j;

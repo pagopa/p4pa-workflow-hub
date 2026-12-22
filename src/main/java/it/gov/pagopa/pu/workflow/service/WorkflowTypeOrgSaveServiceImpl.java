@@ -8,7 +8,7 @@ import it.gov.pagopa.pu.workflow.model.WorkflowTypeOrg;
 import it.gov.pagopa.pu.workflow.repository.WorkflowTypeOrgRepository;
 import it.gov.pagopa.pu.workflow.repository.WorkflowTypeRepository;
 import it.gov.pagopa.pu.workflow.service.wf.debtposition.sync.config.WfExecutionConfigMergeService;
-import it.gov.pagopa.pu.workflow.utilities.ErrorCodeConstants;
+import it.gov.pagopa.pu.workflow.utils.ErrorCodeConstants;
 import org.springframework.stereotype.Service;
 
 @Service

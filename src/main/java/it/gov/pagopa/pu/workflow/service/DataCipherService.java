@@ -1,6 +1,6 @@
 package it.gov.pagopa.pu.workflow.service;
 
-import it.gov.pagopa.payhub.activities.util.AESUtils;
+import it.gov.pagopa.payhub.activities.utils.AESUtils;
 import it.gov.pagopa.pu.workflow.exception.custom.IllegalStateBusinessException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;

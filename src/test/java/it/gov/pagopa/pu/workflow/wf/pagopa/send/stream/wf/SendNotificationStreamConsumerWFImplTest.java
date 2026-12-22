@@ -11,7 +11,7 @@ import it.gov.pagopa.pu.sendnotification.dto.generated.ProgressResponseElementV2
 import it.gov.pagopa.pu.sendnotification.dto.generated.SendStreamDTO;
 import it.gov.pagopa.pu.workflow.dto.SendStreamEventsDTO;
 import it.gov.pagopa.pu.workflow.exception.custom.IllegalStateBusinessException;
-import it.gov.pagopa.pu.workflow.utilities.ErrorCodeConstants;
+import it.gov.pagopa.pu.workflow.utils.ErrorCodeConstants;
 import it.gov.pagopa.pu.workflow.wf.pagopa.send.stream.config.SendNotificationStreamWfConfig;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;

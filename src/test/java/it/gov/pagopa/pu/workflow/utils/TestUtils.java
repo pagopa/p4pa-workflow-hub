@@ -1,6 +1,7 @@
 package it.gov.pagopa.pu.workflow.utils;
 
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Constants;
+import it.gov.pagopa.payhub.activities.utils.Utilities;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ClassUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -31,7 +32,7 @@ public class TestUtils {
   }
 
   public static void clearDefaultTimezone() {
-    TimeZone.setDefault(Utilities.DEFAULT_TIMEZONE);
+    TimeZone.setDefault(Constants.DEFAULT_TIMEZONE);
   }
 
   public static void clearLocale() {

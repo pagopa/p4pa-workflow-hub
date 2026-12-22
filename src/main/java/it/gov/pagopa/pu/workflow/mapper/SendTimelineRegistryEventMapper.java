@@ -6,7 +6,7 @@ import it.gov.pagopa.pu.registries.dto.generated.RegistryEventSubType;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryOutcome;
 import it.gov.pagopa.pu.sendnotification.dto.generated.*;
 import it.gov.pagopa.pu.workflow.event.registries.dto.RegistryEventSendTimelineDTO;
-import it.gov.pagopa.pu.workflow.utilities.Utilities;
+import it.gov.pagopa.pu.workflow.utils.Utilities;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.json.JsonMapper;
@@ -126,7 +126,7 @@ public class SendTimelineRegistryEventMapper {
       .registryOrigin(REGISTRY_ORIGIN)
       .registryType(REGISTRY_SEND)
       .dateTime(OffsetDateTime.now())
-      .traceId(it.gov.pagopa.payhub.activities.util.Utilities.getTraceId())
+      .traceId(it.gov.pagopa.payhub.activities.utils.Utilities.getTraceId())
       .eventSubType(RegistryEventSubType.RESP)
       .requestorId(REQUESTOR_ID_PAYMENT)
       .grantorId(workflowId)

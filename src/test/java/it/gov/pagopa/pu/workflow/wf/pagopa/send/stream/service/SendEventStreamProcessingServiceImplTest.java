@@ -48,7 +48,7 @@ class SendEventStreamProcessingServiceImplTest {
   @Mock
   private StartDeleteSendLegalFactFileActivity startDeleteSendLegalFactFileActivityMock;
   @Mock
-  private GetSendNotificationByNotificationRequestIdActivity getSendNotificationByNotificationRequestIdActivity;
+  private GetSendNotificationByNotificationRequestIdActivity getSendNotificationByNotificationRequestIdActivityMock;
 
   @InjectMocks
   private SendEventStreamProcessingServiceImpl sendEventStreamProcessingService;
@@ -63,7 +63,7 @@ class SendEventStreamProcessingServiceImplTest {
       fetchSendLegalFactActivityMock,
       startDeleteSendNotificationFileActivityMock,
       startDeleteSendLegalFactFileActivityMock,
-      getSendNotificationByNotificationRequestIdActivity
+      getSendNotificationByNotificationRequestIdActivityMock
     );
   }
 
@@ -381,7 +381,7 @@ class SendEventStreamProcessingServiceImplTest {
 
   private static SendNotificationDTO buildSendNotification() {
     SendNotificationDTO sendNotificationDTO = new SendNotificationDTO();
-    sendNotificationDTO.setPayments(List.of(new SendNotificationPaymentsDTO()));
+    sendNotificationDTO.setPayments(List.of(new SendNotificationPaymentsDTO(1L, List.of("nav"), null)));
     return sendNotificationDTO;
   }
 
@@ -397,4 +397,46 @@ class SendEventStreamProcessingServiceImplTest {
     return sendEvent;
   }
 
+  @Test
+  void givenLateAcceptedEventAndNotificationWithIunWhenProcessSendStreamEventThenSkip() {
+    // Given
+    ProgressResponseElementV28DTO sendEvent = buildSendEvent(null, NotificationStatusV26DTO.ACCEPTED);
+    SendNotificationDTO sendNotificationDTO = buildSendNotification();
+    sendNotificationDTO.setStatus(NotificationStatus.DELIVERING);
+    sendNotificationDTO.setIun("iun");
+
+    // When
+    String actualResult = sendEventStreamProcessingService.processSendStreamEvent(SEND_STREAM_ID, sendEvent, sendNotificationDTO);
+
+    // Then
+    Assertions.assertEquals(EVENT_ID, actualResult);
+  }
+
+  @Test
+  void givenLateAcceptedEventAndNotificationWithoutIunWhenProcessSendStreamEventThenPublishCreated() {
+    // Given
+    ProgressResponseElementV28DTO sendEvent = buildSendEvent(null, NotificationStatusV26DTO.ACCEPTED);
+    SendNotificationDTO sendNotificationDTO = buildSendNotification();
+    sendNotificationDTO.setStatus(NotificationStatus.DELIVERING);
+    SendNotificationDTO sendNotificationDTOWithIun = buildSendNotification();
+    String sendNotificationId = "sendNotificationId";
+    sendNotificationDTOWithIun.setSendNotificationId(sendNotificationId);
+    sendNotificationDTOWithIun.setStatus(NotificationStatus.DELIVERING);
+    sendNotificationDTOWithIun.setIun("iun");
+
+    when(validateSendNotificationStatusActivityMock.validateSendNotificationStatus(NOTIFICATION_REQUEST_ID))
+      .thenReturn(sendNotificationDTOWithIun);
+    doNothing().when(publishSendNotificationPaymentEventActivityMock).publishSendNotificationEvent(
+      Mockito.isA(DebtPositionSendNotificationDTO.class),
+      Mockito.eq(new PaymentEventRequestDTO(PaymentEventType.SEND_NOTIFICATION_CREATED, null)));
+    doNothing().when(startDeleteSendNotificationFileActivityMock).startDeleteSendNotificationExpiredFiles(sendNotificationId);
+
+    // When
+    String actualResult = sendEventStreamProcessingService.processSendStreamEvent(SEND_STREAM_ID, sendEvent, sendNotificationDTO);
+
+    // Then
+    Assertions.assertNotNull(actualResult);
+    Assertions.assertEquals(EVENT_ID, actualResult);
+    Assertions.assertEquals(sendEvent.getEventId(), actualResult);
+  }
 }

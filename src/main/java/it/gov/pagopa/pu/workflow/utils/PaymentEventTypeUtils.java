@@ -1,4 +1,4 @@
-package it.gov.pagopa.pu.workflow.utilities;
+package it.gov.pagopa.pu.workflow.utils;
 
 import it.gov.pagopa.pu.workflow.dto.generated.PaymentEventType;
 import java.util.EnumSet;

@@ -3,17 +3,14 @@ package it.gov.pagopa.pu.workflow.wf.pagopa.send.campaign;
 import it.gov.pagopa.pu.workflow.dto.generated.WorkflowCreatedDTO;
 import it.gov.pagopa.pu.workflow.service.temporal.WorkflowClientService;
 import it.gov.pagopa.pu.workflow.service.temporal.WorkflowService;
-
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.pagopa.send.campaign.wf.AlignCountersAllCampaignsWF;
 import it.gov.pagopa.pu.workflow.wf.pagopa.send.campaign.wf.AlignCountersUpdatedCampaignsWF;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import static it.gov.pagopa.pu.workflow.service.temporal.WorkflowScheduleServiceImpl.ON_DEMAND_SCHEDULE_SUFFIX;
-import static it.gov.pagopa.pu.workflow.utilities.Utilities.generateWorkflowId;
+import static it.gov.pagopa.pu.workflow.utils.Utilities.generateWorkflowId;
 
-@Slf4j
 @Service
 public class SendCampaignWFClient {
 
