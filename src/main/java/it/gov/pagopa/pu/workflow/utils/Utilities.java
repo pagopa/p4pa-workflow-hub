@@ -1,4 +1,4 @@
-package it.gov.pagopa.pu.workflow.utilities;
+package it.gov.pagopa.pu.workflow.utils;
 
 import com.google.protobuf.Timestamp;
 import io.temporal.failure.ActivityFailure;
@@ -7,7 +7,7 @@ import io.temporal.workflow.Workflow;
 import it.gov.pagopa.pu.sendnotification.dto.generated.LegalFactsIdV20DTO;
 import it.gov.pagopa.pu.workflow.exception.custom.IllegalStateBusinessException;
 import org.mapstruct.Named;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import java.time.Duration;
@@ -20,9 +20,9 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static it.gov.pagopa.pu.workflow.utilities.Constants.LEGAL_FACT_ID_PREFIX;
+import static it.gov.pagopa.pu.workflow.utils.Constants.LEGAL_FACT_ID_PREFIX;
 
-@Component
+@Service
 public class Utilities {
 
   private Utilities() {
@@ -58,7 +58,7 @@ public class Utilities {
 
   @Named("instantToOffsetDateTime")
   public static OffsetDateTime instantToOffsetDateTime(Instant instant) {
-    return instant != null ? instant.atZone(it.gov.pagopa.payhub.activities.util.Utilities.ZONEID).toOffsetDateTime() : null;
+    return instant != null ? instant.atZone(it.gov.pagopa.payhub.activities.utils.Constants.ZONEID).toOffsetDateTime() : null;
   }
 
   @Named("offsetDateTimeToLocalDateTime")
@@ -68,7 +68,7 @@ public class Utilities {
 
   public static OffsetDateTime protobufTimestamp2OffsetDateTime(Timestamp ts) {
     if (ts.getSeconds() > 0) {
-      return Instant.ofEpochSecond(ts.getSeconds(), ts.getNanos()).atZone(it.gov.pagopa.payhub.activities.util.Utilities.ZONEID).toOffsetDateTime();
+      return Instant.ofEpochSecond(ts.getSeconds(), ts.getNanos()).atZone(it.gov.pagopa.payhub.activities.utils.Constants.ZONEID).toOffsetDateTime();
     } else {
       return null;
     }
@@ -113,7 +113,7 @@ public class Utilities {
   public static OffsetDateTime getWorkflowDeterministicOffsetDateTime() {
     return OffsetDateTime.ofInstant(
       Instant.ofEpochMilli(Workflow.currentTimeMillis()),
-      it.gov.pagopa.payhub.activities.util.Utilities.ZONEID
+      it.gov.pagopa.payhub.activities.utils.Constants.ZONEID
     );
   }
 }

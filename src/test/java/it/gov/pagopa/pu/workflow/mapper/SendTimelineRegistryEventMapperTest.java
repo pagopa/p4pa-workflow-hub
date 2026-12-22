@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.workflow.mapper;
 
 import it.gov.pagopa.payhub.activities.connector.debtposition.ReceiptService;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Utilities;
 import it.gov.pagopa.pu.debtpositions.dto.generated.ReceiptDTO;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryEventSubType;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryOutcome;
@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static it.gov.pagopa.pu.workflow.mapper.SendTimelineRegistryEventMapper.*;
-import static it.gov.pagopa.pu.workflow.utilities.Utilities.generateWorkflowId;
+import static it.gov.pagopa.pu.workflow.utils.Utilities.generateWorkflowId;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 

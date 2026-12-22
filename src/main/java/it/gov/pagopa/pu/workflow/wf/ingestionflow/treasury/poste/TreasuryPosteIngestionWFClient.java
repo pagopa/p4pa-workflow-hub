@@ -1,11 +1,11 @@
 package it.gov.pagopa.pu.workflow.wf.ingestionflow.treasury.poste;
 
-import static it.gov.pagopa.pu.workflow.utilities.Utilities.generateWorkflowId;
+import static it.gov.pagopa.pu.workflow.utils.Utilities.generateWorkflowId;
 
 import it.gov.pagopa.pu.workflow.dto.generated.WorkflowCreatedDTO;
 import it.gov.pagopa.pu.workflow.service.temporal.WorkflowClientService;
 import it.gov.pagopa.pu.workflow.service.temporal.WorkflowService;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.ingestionflow.treasury.poste.wfingestion.TreasuryPosteIngestionWF;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

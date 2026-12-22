@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.workflow.config;
 
 import it.gov.pagopa.pu.workflow.model.BaseEntity;
-import it.gov.pagopa.pu.workflow.utilities.UtilitiesTest;
+import it.gov.pagopa.pu.workflow.utils.UtilitiesTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

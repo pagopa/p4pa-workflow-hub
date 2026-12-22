@@ -6,7 +6,7 @@ import it.gov.pagopa.payhub.activities.activity.exportflow.UpdateExportFileStatu
 import it.gov.pagopa.payhub.activities.activity.exportflow.email.SendEmailExportFileActivity;
 import it.gov.pagopa.pu.workflow.config.temporal.BaseWfConfig;
 import it.gov.pagopa.pu.workflow.config.temporal.TemporalWFImplementationCustomizer;
-import it.gov.pagopa.pu.workflow.utilities.TaskQueueConstants;
+import it.gov.pagopa.pu.workflow.utils.TaskQueueConstants;
 import it.gov.pagopa.pu.workflow.wf.exportfile.export.activity.NotifyExportActivity;
 import it.gov.pagopa.pu.workflow.wf.exportfile.export.activity.ScheduleExportFileExpirationActivity;
 import org.springframework.boot.context.properties.ConfigurationProperties;

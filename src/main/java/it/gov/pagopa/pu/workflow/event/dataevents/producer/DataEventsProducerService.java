@@ -1,7 +1,8 @@
 package it.gov.pagopa.pu.workflow.event.dataevents.producer;
 
 import it.gov.pagopa.payhub.activities.dto.assessments.AssessmentEventDTO;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Constants;
+import it.gov.pagopa.payhub.activities.utils.Utilities;
 import it.gov.pagopa.pu.workflow.dto.ExportDataDTO;
 import it.gov.pagopa.pu.workflow.dto.IngestionDataDTO;
 import it.gov.pagopa.pu.workflow.enums.DataEventType;
@@ -14,13 +15,13 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.integration.support.MessageBuilder;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.Message;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-@Component
+@Service
 public class DataEventsProducerService {
 
   @Value("${spring.cloud.stream.bindings.dataEventsProducer-out-0.binder}")
@@ -65,7 +66,7 @@ public class DataEventsProducerService {
           .eventId(eventId)
           .traceId(Utilities.getTraceId())
           .eventType(dataEventRequest.getDataEventType())
-          .eventDateTime(OffsetDateTime.now(Utilities.ZONEID))
+          .eventDateTime(OffsetDateTime.now(Constants.ZONEID))
           .payload(payload)
           .eventDescription(dataEventRequest.getEventDescription())
           .build())

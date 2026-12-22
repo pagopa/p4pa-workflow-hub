@@ -1,4 +1,4 @@
-package it.gov.pagopa.pu.workflow.utilities;
+package it.gov.pagopa.pu.workflow.utils;
 
 /** @see <a href="https://pagopa.atlassian.net/wiki/spaces/SPAC/pages/1690697820/Gestione+esecuzione+concorrente+dei+WorkFlow+TaskQueue+e+numero+di+Poller#4.1.-Relazione-Workflow%2FTask-Queue">Confluence page</a>*/
 public class TaskQueueConstants {

@@ -8,7 +8,7 @@ import it.gov.pagopa.pu.workflow.dto.generated.RecentScheduleExecutionInfoDTO;
 import it.gov.pagopa.pu.workflow.dto.generated.ScheduleExecutionInfoDTO;
 import it.gov.pagopa.pu.workflow.dto.generated.ScheduleInfoDTO;
 import it.gov.pagopa.pu.workflow.enums.ScheduleEnum;
-import it.gov.pagopa.pu.workflow.utilities.Utilities;
+import it.gov.pagopa.pu.workflow.utils.Utilities;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
